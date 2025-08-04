@@ -1,0 +1,47 @@
+<p>form1 works!</p>
+<div class="p-6 bg-white rounded-lg shadow-md w-full max-w-md">
+      <h2 class="text-2xl font-bold mb-6 text-gray-800">Step 1: Personal Information</h2>
+      <!-- Reactive form group is bound to the form element -->
+      <form [formGroup]="step1Form" (ngSubmit)="onNext.emit(step1Form.value)">
+        <div class="mb-4">
+          <label for="name" class="block text-gray-700 text-sm font-bold mb-2">Name:</label>
+          <input
+            type="text"
+            id="name"
+            formControlName="name" 
+            class="shadow appearance-none border rounded-lg w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+            [ngClass]="{'border-red-500': step1Form.get('name')?.invalid && step1Form.get('name')?.touched}"
+          >
+          <!-- Display validation error message if 'name' is invalid and touched -->
+          <p *ngIf="step1Form.get('name')?.invalid && step1Form.get('name')?.touched" class="text-red-500 text-xs italic mt-1">
+            Name is required.
+          </p>
+        </div>
+        <div class="mb-6">
+          <label for="email" class="block text-gray-700 text-sm font-bold mb-2">Email:</label>
+          <input
+            type="email"
+            id="email"
+            formControlName="email" 
+            class="shadow appearance-none border rounded-lg w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+            [ngClass]="{'border-red-500': step1Form.get('email')?.invalid && step1Form.get('email')?.touched}"
+          >
+          <!-- Display specific validation error messages for email -->
+          <p *ngIf="step1Form.get('email')?.errors?.['required'] && step1Form.get('email')?.touched" class="text-red-500 text-xs italic mt-1">
+            Email is required.
+          </p>
+          <p *ngIf="step1Form.get('email')?.errors?.['email'] && step1Form.get('email')?.touched" class="text-red-500 text-xs italic mt-1">
+            Invalid email format.
+          </p>
+        </div>
+        <div class="flex justify-end">
+          <button
+            type="submit"
+            [disabled]="step1Form.invalid" 
+            class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            Next
+          </button>
+        </div>
+      </form>
+    </div>

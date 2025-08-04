@@ -1,0 +1,35 @@
+<p>form3 works!</p>
+ <div class="p-6 bg-white rounded-lg shadow-md w-full max-w-md">
+      <h2 class="text-2xl font-bold mb-6 text-gray-800">Step 3: Preferences</h2>
+      <form [formGroup]="step3Form" (ngSubmit)="onNext.emit(step3Form.value)">
+        <div class="mb-6">
+          <label for="preferences" class="block text-gray-700 text-sm font-bold mb-2">Preferences:</label>
+          <textarea
+            id="preferences"
+            formControlName="preferences"
+            rows="4"
+            class="shadow appearance-none border rounded-lg w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline resize-none"
+            [ngClass]="{'border-red-500': step3Form.get('preferences')?.invalid && step3Form.get('preferences')?.touched}"
+          ></textarea>
+          <p *ngIf="step3Form.get('preferences')?.invalid && step3Form.get('preferences')?.touched" class="text-red-500 text-xs italic mt-1">
+            Preferences are required.
+          </p>
+        </div>
+        <div class="flex justify-between">
+          <button
+            type="button"
+            (click)="onBack.emit()"
+            class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline shadow-lg"
+          >
+            Back
+          </button>
+          <button
+            type="submit"
+            [disabled]="step3Form.invalid"
+            class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            Next
+          </button>
+        </div>
+      </form>
+    </div>

@@ -1,0 +1,27 @@
+<p>summary works!</p>
+ <div class="p-6 bg-white rounded-lg shadow-md w-full max-w-md">
+      <h2 class="text-2xl font-bold mb-6 text-gray-800">Summary</h2>
+      <div class="mb-4 text-gray-700">
+        <p><strong class="font-semibold">Name:</strong> {{ formData?.name }}</p>
+        <p><strong class="font-semibold">Email:</strong> {{ formData?.email }}</p>
+        <p><strong class="font-semibold">Address:</strong> {{ formData?.address }}</p>
+        <p><strong class="font-semibold">City:</strong> {{ formData?.city }}</p>
+        <p><strong class="font-semibold">Preferences:</strong> {{ formData?.preferences }}</p>
+      </div>
+      <div class="flex justify-between">
+        <button
+          type="button"
+          (click)="onBack.emit()"
+          class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline shadow-lg"
+        >
+          Back
+        </button>
+        <button
+          type="button"
+          (click)="onSubmit.emit()"
+          class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline shadow-lg"
+        >
+          Submit
+        </button>
+      </div>
+    </div>

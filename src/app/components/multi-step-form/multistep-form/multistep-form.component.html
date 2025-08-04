@@ -1,0 +1,55 @@
+<p>multistep-form works!</p>
+<div class="min-h-screen bg-gray-100 flex items-center justify-center p-4">
+  <div class="w-full max-w-lg bg-white p-8 rounded-xl shadow-2xl">
+    <h1 class="text-3xl font-extrabold text-center mb-8 text-gray-900">Multi-Step Form</h1>
+
+    <div class="flex justify-around mb-8">
+      <div *ngFor="let step of [1, 2, 3, 4]; let i = index" class="flex flex-col items-center">
+        <div
+          class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-lg transition-colors duration-300"
+          [ngClass]="{
+            'bg-green-500': currentStep > step,
+            'bg-gray-400': currentStep < step
+          }"
+        >
+          {{ step }}
+        </div>
+        <span class="mt-2 text-sm"
+          [ngClass]="{
+            'text-blue-600 font-semibold': currentStep === step,
+            'text-green-700': currentStep > step,
+            'bg-blue-600': currentStep === step,    
+            'text-gray-600': currentStep < step
+          }"
+        >
+          {{ getStepName(step) }}
+        </span>
+      </div>
+    </div>
+
+    <div class="flex justify-center">
+      <app-form1 *ngIf="currentStep === 1"
+        [formData]="formData$ | async"
+        (onNext)="handleNext($event)">
+      </app-form1>
+
+      <app-form2 *ngIf="currentStep === 2"
+        [formData]="formData$ | async"
+        (onNext)="handleNext($event)"
+        (onBack)="handleBack()">
+      </app-form2>
+
+      <app-form3 *ngIf="currentStep === 3"
+        [formData]="formData$ | async"
+        (onNext)="handleNext($event)"
+        (onBack)="handleBack()">
+      </app-form3>
+
+      <app-summary *ngIf="currentStep === 4"
+        [formData]="formData$ | async"
+        (onBack)="handleBack()"
+        (onSubmit)="handleSubmit()">
+      </app-summary>
+    </div>
+  </div>
+</div>

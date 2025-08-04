@@ -1,0 +1,48 @@
+<p>form2 works!</p>
+ <div class="p-6 bg-white rounded-lg shadow-md w-full max-w-md">
+      <h2 class="text-2xl font-bold mb-6 text-gray-800">Step 2: Address Information</h2>
+      <form [formGroup]="step2Form" (ngSubmit)="onNext.emit(step2Form.value)">
+        <div class="mb-4">
+          <label for="address" class="block text-gray-700 text-sm font-bold mb-2">Address:</label>
+          <input
+            type="text"
+            id="address"
+            formControlName="address"
+            class="shadow appearance-none border rounded-lg w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+            [ngClass]="{'border-red-500': step2Form.get('address')?.invalid && step2Form.get('address')?.touched}"
+          >
+          <p *ngIf="step2Form.get('address')?.invalid && step2Form.get('address')?.touched" class="text-red-500 text-xs italic mt-1">
+            Address is required.
+          </p>
+        </div>
+        <div class="mb-6">
+          <label for="city" class="block text-gray-700 text-sm font-bold mb-2">City:</label>
+          <input
+            type="text"
+            id="city"
+            formControlName="city"
+            class="shadow appearance-none border rounded-lg w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+            [ngClass]="{'border-red-500': step2Form.get('city')?.invalid && step2Form.get('city')?.touched}"
+          >
+          <p *ngIf="step2Form.get('city')?.invalid && step2Form.get('city')?.touched" class="text-red-500 text-xs italic mt-1">
+            City is required.
+          </p>
+        </div>
+        <div class="flex justify-between">
+          <button
+            type="button"
+            (click)="onBack.emit()" 
+            class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline shadow-lg"
+          >
+            Back
+          </button>
+          <button
+            type="submit"
+            [disabled]="step2Form.invalid"
+            class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            Next
+          </button>
+        </div>
+      </form>
+    </div>
