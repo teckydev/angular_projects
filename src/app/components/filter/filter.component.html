@@ -1,0 +1,43 @@
+
+
+<div class="notification-container">
+  <h2>Notifications</h2>
+  <button (click)="manualRefresh()">Refresh Now</button>
+
+  <ul>
+    <li *ngFor="let notification of notifications">
+      <strong>{{ notification.message }}</strong>
+      <small>({{ notification.time | date:'short' }})</small>
+    </li>
+  </ul>
+</div>
+
+<div class="search-bar">
+  <form [formGroup]="searchForm" class="filters">
+    <input type="text" placeholder="Search by Name" formControlName="name">
+    <input type="number" placeholder="Search by Age" formControlName="age">
+    <select formControlName="role">
+      <option value="">All Roles</option>
+      <option value="admin">Admin</option>
+      <option value="user">User</option>
+      <option value="manager">Manager</option>
+    </select>
+  </form>
+</div>
+
+<table class="user-table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Age</th>
+      <th>Role</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let user of users">
+      <td>{{ user.name }}</td>
+      <td>{{ user.age }}</td>
+      <td>{{ user.role }}</td>
+    </tr>
+  </tbody>
+</table>

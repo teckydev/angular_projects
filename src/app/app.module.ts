@@ -11,7 +11,9 @@ import { Form2Component } from './components/multi-step-form/form2/form2.compone
 import { Form3Component } from './components/multi-step-form/form3/form3.component';
 import { SummaryComponent } from './components/multi-step-form/summary/summary.component';
 import { ReactiveFormsModule } from '@angular/forms';
-
+import { PaginationComponent } from './components/pagination/pagination.component';
+import { HttpClientModule } from '@angular/common/http';
+import { FilterComponent } from './components/filter/filter.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -21,12 +23,15 @@ import { ReactiveFormsModule } from '@angular/forms';
     Form1Component,
     Form2Component,
     Form3Component,
-    SummaryComponent
+    SummaryComponent,
+    PaginationComponent,
+    FilterComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    HttpClientModule
   ],
   providers: [],
   bootstrap: [AppComponent]

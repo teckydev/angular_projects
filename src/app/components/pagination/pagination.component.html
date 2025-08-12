@@ -1,0 +1,36 @@
+<p>pagination works!</p>
+<div class="product-list">
+  <h2>Products</h2>
+
+  <div *ngIf="loading">Loading products…</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <table *ngIf="!loading && products.length" class="product-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Stock</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of products">
+        <td>{{ p.id }}</td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.category }}</td>
+        <td>{{ p.price | currency }}</td>
+        <td>{{ p.stock }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && !products.length">No products to show.</div>
+
+  <div class="pagination" *ngIf="!loading && totalPages">
+    <button (click)="prev()" [disabled]="page === 1">Previous</button>
+    <span>Page {{ page }} / {{ totalPages }}</span>
+    <button (click)="next()" [disabled]="page === totalPages">Next</button>
+  </div>
+</div>
